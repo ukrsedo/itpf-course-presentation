@@ -1,4 +1,3 @@
-<!doctype html>
 <!DOCTYPE html>
 
 <html lang="en">
@@ -44,13 +43,13 @@ li{border-left:4px solid var(--blue);background:var(--itpf-cyan-soft);padding:12
 <main aria-label="Slide 47: Token waste" class="slide">
 <img data-itpf-cips-logo alt="CIPS" class="logo" src="../assets/cips-logo.png"/>
 <div class="eyebrow">CLASS DISCUSSION</div>
-<h1>What are your expectations of this course?</h1>
+<h1>How can procurement control token waste?</h1>
 <p class="subtitle">Submit your response to the shared class board.</p>
 <div class="grid">
 <section class="panel entry">
 <h2>Your response</h2>
 
-<textarea id="expectation" maxlength="200" placeholder="Type your response here…"></textarea>
+<textarea id="responseInput" maxlength="200" placeholder="Type your response here…"></textarea>
 <div class="actions">
 <button id="submit">Submit</button>
 <span class="counter"><span id="chars">0</span>/200</span>
@@ -73,7 +72,7 @@ const SESSION_ID = "ITPF-2026-09-10-11";
 const QUESTION_ID = "TOKEN-WASTE-01";
 const REFRESH_INTERVAL_MS = 3000;
 
-const input=document.getElementById('expectation');
+const input=document.getElementById('responseInput');
 const submit=document.getElementById('submit');
 const chars=document.getElementById('chars');
 const message=document.getElementById('message');
