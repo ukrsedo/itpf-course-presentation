@@ -38,8 +38,31 @@ li{border-left:4px solid var(--blue);background:var(--itpf-cyan-soft);padding:12
 @media(max-width:800px){body{padding:0}.slide{width:100vw;height:100vh;aspect-ratio:auto;padding:7%}.logo{width:18%}.grid{grid-template-columns:1fr;height:auto;gap:14px}.panel{min-height:220px}.footer{display:none}}
 </style>
 <link rel="stylesheet" href="../assets/itpf-color-system.css">
+<style id="case-tiles-style">
+body{display:block;padding:0;overflow:hidden}
+.case-shell{width:100%;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px 12px}
+.case-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case-tabs button{background:var(--itpf-white);color:var(--itpf-navy);border:1px solid var(--itpf-line);border-radius:9px;padding:9px 16px;font-size:15px;font-weight:700}
+.case-tabs button[aria-selected="true"]{background:var(--itpf-navy);color:white;border-color:var(--itpf-navy)}
+.case-tabs button:focus-visible,.case-open:focus-visible{outline:3px solid var(--itpf-blue);outline-offset:2px}
+.case-panel{min-width:0;min-height:0;overflow:auto}
+.case-panel[hidden]{display:none!important}
+#token-panel{display:grid;place-items:center}
+#token-panel .slide{width:min(100%,calc((100dvh - 70px)*16/9));height:auto;aspect-ratio:16/9}
+#case-panel{display:grid;grid-template-rows:auto minmax(0,1fr);background:white;border:1px solid var(--itpf-line);border-radius:10px;overflow:hidden}
+.case-tools{display:flex;justify-content:flex-end;padding:5px 12px;background:var(--itpf-surface)}
+.case-open{color:var(--itpf-navy);font-size:13px;font-weight:700}
+.case-frame{border:0;width:100%;height:100%;background:white;display:block}
+@media(max-width:800px){body{overflow:auto}.case-shell{padding:6px;height:100dvh}.case-tabs button{font-size:13px;padding:8px 10px}#token-panel .slide{width:100%;height:auto;min-height:100%;aspect-ratio:auto;padding:7%}.grid{grid-template-columns:1fr;height:auto;gap:12px}.panel{min-height:180px}.footer,.bar{display:none}h1{font-size:clamp(25px,5vw,38px);max-width:78%}}
+</style>
 </head>
 <body>
+<div class="case-shell">
+<nav class="case-tabs" role="tablist" aria-label="Slide 47 activities">
+<button type="button" role="tab" id="token-tab" aria-controls="token-panel" aria-selected="true" tabindex="0">1 · Token waste</button>
+<button type="button" role="tab" id="case-tab" aria-controls="case-panel" aria-selected="false" tabindex="-1">2 · Cost per task</button>
+</nav>
+<div class="case-panel" id="token-panel" role="tabpanel" aria-labelledby="token-tab">
 <main aria-label="Slide 47: Token waste" class="slide">
 <img data-itpf-cips-logo alt="CIPS" class="logo" src="../assets/cips-logo.png"/>
 <div class="eyebrow">CLASS DISCUSSION</div>
@@ -65,6 +88,31 @@ li{border-left:4px solid var(--blue);background:var(--itpf-cyan-soft);padding:12
 <div class="footer"><span>Technology (IT) Procurement Foundations</span><span>47</span></div>
 <div class="bar"></div>
 </main>
+</div>
+<div class="case-panel" id="case-panel" role="tabpanel" aria-labelledby="case-tab" hidden>
+<div class="case-tools"><a class="case-open" href="https://procurement-ai-case-studies.ukrsedo-e2e.workers.dev/" target="_blank" rel="noopener noreferrer">Open exercise in a new tab ↗</a></div>
+<iframe class="case-frame" id="case-frame" title="AI bids — cost per useful result interactive exercise" data-src="https://procurement-ai-case-studies.ukrsedo-e2e.workers.dev/" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+</div>
+<script id="case-tabs-script">
+(function(){
+ const tabs=[document.getElementById('token-tab'),document.getElementById('case-tab')];
+ const panels=[document.getElementById('token-panel'),document.getElementById('case-panel')];
+ const frame=document.getElementById('case-frame');
+ function select(i,focus){
+   tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;panels[n].hidden=n!==i;});
+   if(i===1&&!frame.getAttribute('src'))frame.src=frame.dataset.src;
+   if(focus)tabs[i].focus();
+ }
+ tabs.forEach((t,i)=>t.addEventListener('click',()=>select(i,false)));
+ window.addEventListener('keydown',e=>{
+   const i=tabs.indexOf(document.activeElement);
+   if(i<0||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+   e.preventDefault();e.stopImmediatePropagation();
+   select(e.key==='Home'?0:e.key==='End'?1:1-i,true);
+ },true);
+})();
+</script>
 <!-- Build: Slide 47 connected to shared response board -->
 <script>
 const WORKER_URL = "https://itpf-live-responses.ukrsedo-e2e.workers.dev";
