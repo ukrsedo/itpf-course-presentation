@@ -58,6 +58,12 @@ html:-webkit-full-screen body{grid-template-rows:minmax(0,1fr)}
 .fullscreen-nav .assistant-button{height:36px;border-radius:999px;font-size:13px;line-height:1;padding:0 14px}
 @media(max-width:760px){body{grid-template-rows:46px minmax(0,1fr)}.toolbar{padding:6px}.brand,.hint{display:none}select{min-width:0;max-width:none;flex:1}button{padding:0 9px}.assistant-panel{width:min(92vw,430px)}.framewrap.assistant-open iframe{width:100%}.fullscreen-nav{gap:7px}.fullscreen-nav .assistant-button{padding:0 10px;font-size:12px}}
 </style>
+<style id="deck-number-footer-style">
+.framewrap #slideframe{height:calc(100% - 24px)}
+.deck-number-footer{height:24px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;background:var(--itpf-navy);color:var(--itpf-white);font:600 12px Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.framewrap.assistant-open .deck-number-footer{margin-right:min(430px,44vw)}
+@media(max-width:760px){.framewrap.assistant-open .deck-number-footer{margin-right:0}}
+</style>
 </head>
 <body>
 <nav class="toolbar" aria-label="Presentation controls">
@@ -73,6 +79,7 @@ html:-webkit-full-screen body{grid-template-rows:minmax(0,1fr)}
 </nav>
 <main class="framewrap">
   <iframe id="slideframe" title="Presentation slide" allow="fullscreen; clipboard-write"></iframe>
+  <div class="deck-number-footer" id="deckNumberFooter" aria-label="Slide number">Slide 1 / 79</div>
   <div class="toast" id="toast"></div>
   <div class="fullscreen-nav" aria-label="Fullscreen slide navigation">
     <button id="fsPrev" type="button" title="Previous slide">←</button>
@@ -110,6 +117,19 @@ cipsButtons.forEach(button=>button.addEventListener('click',()=>{
  applyCipsLogoVisibility();
 }));
 frame.addEventListener('load',applyCipsLogoVisibility);
+frame.addEventListener('load',function(){
+  try{
+    const doc=frame.contentDocument;
+    if(!doc)return;
+    // Suppress only numeric slide-footer labels. Preserve citations and other footer text.
+    doc.querySelectorAll('.footer, .footer span').forEach(function(el){
+      if(el.children.length===0 && /^\s*(?:Slide\s*)?\d+(?:\s*\/\s*\d+)?\s*$/i.test(el.textContent||'')){
+        el.style.visibility='hidden';
+        el.setAttribute('aria-hidden','true');
+      }
+    });
+  }catch(e){}
+});
 applyCipsLogoVisibility();
 
 const picker=document.getElementById('picker');
@@ -214,6 +234,7 @@ function show(index,updateHash=true){
   frame.src=slides[current].src;
   picker.value=String(current);
   counter.textContent=(current+1)+' / '+slides.length;
+  document.getElementById('deckNumberFooter').textContent='Slide '+(current+1)+' / '+slides.length;
   fsCounter.textContent=(current+1)+' / '+slides.length;
   prev.disabled=current===0;next.disabled=current===slides.length-1;
   fsPrev.disabled=current===0;fsNext.disabled=current===slides.length-1;
