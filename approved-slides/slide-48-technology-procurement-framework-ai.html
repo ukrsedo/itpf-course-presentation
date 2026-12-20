@@ -54,7 +54,10 @@
  .originalFramework .toolkit{padding:10px 13px;background:var(--soft);border-top:1px solid var(--line);font-size:.9em;font-weight:700}
  .originalFramework .flow{font-weight:800;color:var(--navy);text-align:center;margin-top:14px}
  @media(max-width:700px){.originalFramework .cols{grid-template-columns:1fr}.originalFramework .stageband{grid-template-columns:1fr}}
- </style></head><body><main><div class="shell">
+ .defaultAction{border:2px solid var(--blue);border-left:6px solid var(--blue);border-radius:12px;background:var(--soft);padding:clamp(14px,2vw,24px);margin:14px 0 20px}
+.defaultAction h3{font-size:clamp(20px,1.7vw,28px);margin:5px 0 8px}
+.defaultAction p{margin:6px 0 10px}.defaultBadge{font-weight:800;color:#006784;font-size:13px;letter-spacing:.04em}.defaultAction a{font-size:14px}
+</style></head><body><main><div class="shell">
  <header><img data-itpf-cips-logo class="deckLogo" src="../assets/cips-logo.png" alt="CIPS"><div class="eyebrow">Session 3 · Cloud Computing · Slide 48</div>
  <h1>Technology Procurement Framework — AI</h1>
  <p class="muted">AI demand can grow quickly because both usage and unit economics are variable.</p></header>
@@ -65,6 +68,13 @@
  </nav>
  <div class="slideLayout"><div class="slideContent"><section class="panel" data-panel="framework"><div class="originalFramework"><div class="stageband"><div class="demandBand">Demand Management</div><div class="commercialBand">Commercial Negotiation</div></div><div class="cols"><section class="col"><div class="colHead">Cost Management</div><div class="q">Make AI demand visible and attributable</div><ul><li>Inventory use cases, users, models and workload owners</li><li>Track token, request, compute and storage consumption</li><li>Set quotas, approval thresholds, budgets and alerts</li><li>Allocate cost through team-level showback or chargeback</li></ul><div class="toolkit">Toolkit: usage telemetry • quotas • approval thresholds • budgets/alerts • showback/chargeback</div></section><section class="col"><div class="colHead">Cost Optimization</div><div class="q">Use the least-cost approach that still works</div><ul><li>Match the model to task complexity</li><li>Shorten prompts and trim unnecessary context</li><li>Cache repeated outputs and batch/reuse requests where appropriate</li><li>Remove unnecessary calls before scaling the workflow</li></ul><div class="toolkit">Toolkit: model-to-task routing • prompt/context control • caching • batching • call elimination</div></section><section class="col"><div class="colHead">Commercial Levers</div><div class="q">Protect economics as AI usage evolves</div><ul><li>Negotiate token / unit pricing and volume tiers</li><li>Challenge committed spend and preserve flexibility between models</li><li>Cover future models, support and professional services</li><li>Protect data use, ownership, IP position, portability and exit rights</li></ul><div class="toolkit">Toolkit: unit rates • commitments • future-model terms • data / IP • exit rights</div></section></div></div><div class="flow">Do not negotiate large AI commitments against an immature use-case and consumption forecast.</div></section>
  <section class="panel" data-panel="actions" hidden><h2>Cost Optimization Actions</h2>
+ <article class="defaultAction" aria-labelledby="defaultActionTitle">
+ <p class="defaultBadge">Default action</p>
+ <h3 id="defaultActionTitle">Match the model and reasoning effort to the task</h3>
+ <p>Choose the least costly model and reasoning effort that meet the required quality and reliability. Increase effort for complex or high-risk decisions.</p>
+ <p><strong>Example</strong> — Use a lightweight model to extract supplier data. Use a stronger reasoning model to assess conflicting evidence in a strategic sourcing decision.</p>
+ <a href="https://developers.openai.com/api/docs/guides/model-selection" target="_blank" rel="noopener noreferrer">OpenAI model-selection guidance ↗</a>
+ </article>
  <p class="muted">Open each + for the explanation, calculation and source.</p><div id="actionList"></div>
  <p class="muted" style="margin-top:15px">* Published result for one workflow. Other percentages are illustrative and apply to the affected token category. Savings overlap and cannot be added.</p></section>
  <section class="panel" data-panel="exercise" hidden><h2>Group Exercise</h2>
