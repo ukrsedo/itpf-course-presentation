@@ -270,5 +270,30 @@ setInterval(loadResponses, REFRESH_INTERVAL_MS);
  window.addEventListener('message',function(e){if(e.source===window.parent&&e.data&&e.data.type==='ITPF_CIPS_VISIBILITY')apply(e.data.visible===true)});
 })();
 </script>
+<script id="itpf-assistant-context">
+window.addEventListener('message',function(e){
+  if(e.source!==window.parent || e.origin!==location.origin || !e.data || e.data.type!=='ITPF_GET_ASSISTANT_CONTEXT') return;
+  let context=null;
+  if(document.getElementById('ai-rmf').classList.contains('active')){
+    context={strip:'nist-ai-rmf'};
+    try{
+      const d=document.querySelector('#ai-rmf iframe').contentDocument;
+      const section=d.querySelector('[role=tab][aria-selected=true]')?.dataset.tab;
+      const version=d.querySelector('[data-version][aria-pressed=true]')?.dataset.version;
+      if(section)context.section=section;
+      if(version)context.version=version;
+      if(section==='risks'||section==='assess'){
+        const risk=d.querySelector('[data-risk][aria-pressed=true]')?.dataset.risk;
+        if(risk!==undefined)context.riskIndex=Number(risk);
+      }
+      if(section==='implement'){
+        const fn=d.querySelector('[data-fn][aria-pressed=true]')?.dataset.fn;
+        if(fn)context.functionName=fn;
+      }
+    }catch(err){}
+  }
+  window.parent.postMessage({type:'ITPF_ASSISTANT_CONTEXT',context},location.origin);
+});
+</script>
 </body>
 </html>
