@@ -85,11 +85,11 @@
  <p>Enter your group name and one quality safeguard. Submit your decision for the class to compare.</p>
  <label class="field">Group name<input type="text" id="groupName" maxlength="40" placeholder="Group A"></label>
  <label class="field">Quality safeguard<textarea id="safeguard" rows="3" maxlength="250" placeholder="How will you protect evaluation accuracy?"></textarea></label>
- <div class="controls"><button class="primary" id="submitGroup" disabled>Submit to joint board</button><button id="resetGroup">Reset selection</button></div>
+ <div class="controls"><button class="primary" id="submitGroup" disabled>Submit to joint board</button><button id="resetGroup">Clear selection</button></div>
  <p id="submitStatus" role="status"></p></div>
  <aside class="jointBoard" aria-label="Joint board"><h2>Joint Board</h2><p class="muted">Submitted group decisions, risks and savings appear here.</p>
- <details class="shareHelp"><summary>Share this board</summary><p class="muted">Copy the course link to give all groups access to this same board.</p><input type="text" id="shareLink" readonly aria-label="Shared slide link" hidden><button id="copyLink">Copy slide link</button><p id="shareStatus" role="status"></p></details>
- <div class="controls"><button id="refreshBoard">Refresh</button></div><p class="takeaway" id="boardCount"></p>
+ <details class="shareHelp"><summary>Facilitator link</summary><p class="muted">Use this link when groups work on separate devices. It opens the same board for everyone.</p><input type="text" id="shareLink" readonly aria-label="Shared slide link" hidden><button id="copyLink">Copy slide link</button><p id="shareStatus" role="status"></p></details>
+ <p class="takeaway" id="boardCount"></p>
  <p id="boardStatus" class="muted" role="status"></p><div id="boardRows" aria-live="polite"></div></aside></section></div></div>
  <footer class="foot"><span>Technology (IT) Procurement Foundations</span><span>48</span></footer>
  </div></main><script>(function slide48Client(actions,details,mag) {
@@ -113,6 +113,7 @@
    return {id:record.responseId,group,ids,risks,safeguard,time:record.submittedAt};
   }catch{return null}
  }
+ const resetIds=new Set();let lastSubmittedId=null;
  let active="framework",selected=new Set(),risks={},own=[],lastEntries=[],timer=null,busy=false,submitted=false;
  const ids=()=>[...selected].sort((a,b)=>a-b);
  function calc(list){
@@ -181,7 +182,7 @@
  ["groupName","safeguard"].forEach(id=>by(id).addEventListener("input",()=>{submitted=false;update()}));
  function renderBoard(entries){
   lastEntries=entries;
-  const merged=new Map([...entries,...own].map(e=>[e.id,e]));const rows=[...merged.values()].sort((a,b)=>a.time.localeCompare(b.time));
+  const merged=new Map([...entries,...own].filter(e=>!resetIds.has(e.id)).map(e=>[e.id,e]));const rows=[...merged.values()].sort((a,b)=>a.time.localeCompare(b.time));
   by("boardCount").textContent=rows.length+" group"+(rows.length===1?"":"s");
   const area=by("boardRows");area.replaceChildren();
   if(!rows.length){area.append(el("p","Group decisions will appear here after submission.","muted"));return}
@@ -190,16 +191,22 @@
    card.append(el("h3",e.group),el("p",r.percent.toFixed(1)+"% saving · "+money(r.saving)+"/month","boardSaving"));
    const ul=el("ul");
    e.ids.forEach(id=>ul.append(el("li",actions[id].name+" — "+actions[id].risks[e.risks[id]])));
-   card.append(ul,el("p","Safeguard — "+e.safeguard));area.append(card);
+   card.append(ul,el("p","Safeguard — "+e.safeguard));
+   const controls=el("div",undefined,"controls"),reset=el("button","Reset"),status=el("span",undefined,"muted");
+   reset.type="button";reset.setAttribute("aria-label","Reset answer for "+e.group);status.setAttribute("role","status");
+   reset.addEventListener("click",()=>resetAnswer(e,reset,status));controls.append(reset,status);card.append(controls);area.append(card);
   });
  }
  async function loadBoard(){
   try{
    const response=await fetch(API+"/responses?"+new URLSearchParams({sessionId:session,questionId:QUESTION}),{cache:"no-store"});
    const data=await response.json();if(!response.ok||!data.success)throw Error(data.error||"Unable to load board.");
-   const entries=data.responses.map(unpack).filter(Boolean);
+   for(const record of data.responses){
+    try{const value=JSON.parse(record.response);if(Array.isArray(value)&&value[0]==="reset"&&typeof value[1]==="string")resetIds.add(value[1])}catch{}
+   }
+   const entries=data.responses.map(unpack).filter(e=>e&&!resetIds.has(e.id));
    const visible=new Set(entries.map(e=>e.id));own=own.filter(e=>!visible.has(e.id));
-   renderBoard(entries);by("boardStatus").textContent="Board refreshed. New submissions may take up to a minute to appear on other devices.";
+   renderBoard(entries);by("boardStatus").textContent="Board updates automatically every 15 seconds. Last checked "+new Date().toLocaleTimeString()+". Changes may take a minute to appear on other devices.";
   }catch(e){by("boardStatus").textContent="Board unavailable. Check the connection and try again."}
  }
  by("submitGroup").addEventListener("click",async()=>{
@@ -212,12 +219,21 @@
    const responseId=crypto.randomUUID();
    const response=await fetch(API+"/responses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:session,questionId:QUESTION,responseId,response:packed})});
    const data=await response.json();if(!response.ok||!data.success)throw Error(data.error||"Submission failed.");
-   own.push({id:responseId,group,ids:ids(),risks:{...risks},safeguard,time:new Date().toISOString()});submitted=true;by("submitStatus").textContent="Submitted. Your group is now visible on the joint board.";renderBoard(lastEntries);loadBoard();
+   lastSubmittedId=responseId;own.push({id:responseId,group,ids:ids(),risks:{...risks},safeguard,time:new Date().toISOString()});submitted=true;by("submitStatus").textContent="Submitted. Your group is now visible on the joint board.";renderBoard(lastEntries);loadBoard();
   }catch(e){by("submitStatus").textContent=e.message||"Submission failed. Please retry."}
   finally{busy=false;update()}
  });
- by("resetGroup").addEventListener("click",()=>{selected.clear();risks={};submitted=false;by("groupName").value="";by("safeguard").value="";by("submitStatus").textContent="Selection reset.";drawOptions();drawRisks();update()});
- by("refreshBoard").addEventListener("click",loadBoard);
+ by("resetGroup").addEventListener("click",()=>{lastSubmittedId=null;selected.clear();risks={};submitted=false;by("groupName").value="";by("safeguard").value="";by("submitStatus").textContent="Selection reset.";drawOptions();drawRisks();update()});
+ async function resetAnswer(entry,button,status){
+  button.disabled=true;status.textContent="Resetting…";
+  try{
+   const response=await fetch(API+"/responses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sessionId:session,questionId:QUESTION,responseId:crypto.randomUUID(),response:JSON.stringify(["reset",entry.id])})});
+   const data=await response.json();if(!response.ok||!data.success)throw Error(data.error||"Reset failed.");
+   resetIds.add(entry.id);own=own.filter(e=>e.id!==entry.id);
+   if(lastSubmittedId===entry.id&&submitted){lastSubmittedId=null;by("resetGroup").click()}
+   renderBoard(lastEntries);by("boardStatus").textContent="Answer reset for "+entry.group+".";loadBoard();
+  }catch(e){status.textContent=e.message||"Reset failed. Try again.";button.disabled=false}
+ }
  by("shareLink").value=new URL("../?session="+session+"#48",location.href).href;
  by("copyLink").addEventListener("click",async()=>{
   try{await navigator.clipboard.writeText(by("shareLink").value);by("shareStatus").textContent="Slide link copied."}
