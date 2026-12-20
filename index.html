@@ -51,6 +51,7 @@ html:-webkit-full-screen body{grid-template-rows:minmax(0,1fr)}
 .assistant-spinner{width:18px;height:18px;border:3px solid var(--itpf-line);border-top-color:var(--itpf-blue);border-radius:50%;animation:assistant-spin .8s linear infinite;flex:0 0 auto}
 @keyframes assistant-spin{to{transform:rotate(360deg)}}
 .assistant-explanation{white-space:pre-wrap}
+.assistant-explanation strong{font-weight:700}
 .assistant-error{padding:12px;border:1px solid var(--itpf-red-line);background:var(--itpf-red-soft);border-radius:8px;color:var(--itpf-red-text)}
 .assistant-retry{margin-top:12px;background:var(--itpf-blue);border-color:var(--itpf-blue);color:var(--itpf-white)}
 .framewrap.assistant-open iframe{width:calc(100% - min(430px,44vw))}
@@ -184,8 +185,22 @@ function showAssistantLoading(slide){
   status.append(spinner,text);assistantBody.appendChild(status);
 }
 function showAssistantExplanation(text){
-  assistantBody.innerHTML='';
-  const div=document.createElement('div');div.className='assistant-explanation';div.textContent=text;assistantBody.appendChild(div);
+  assistantBody.replaceChildren();
+  const div=document.createElement('div');
+  div.className='assistant-explanation';
+  const value=String(text);
+  const labels=/\*\*([^*\n]+)\*\*|^([ \t]*(?:(?:[-•]|\d+\.)[ \t]*)?)(Govern|Map|Measure|Manage)(?=[ \t]*[:—–-])/gm;
+  let last=0, match;
+  while((match=labels.exec(value))!==null){
+    div.appendChild(document.createTextNode(value.slice(last,match.index)));
+    if(match[2])div.appendChild(document.createTextNode(match[2]));
+    const strong=document.createElement('strong');
+    strong.textContent=match[1]||match[3];
+    div.appendChild(strong);
+    last=labels.lastIndex;
+  }
+  div.appendChild(document.createTextNode(value.slice(last)));
+  assistantBody.appendChild(div);
 }
 function showAssistantError(message){
   assistantBody.innerHTML='';
