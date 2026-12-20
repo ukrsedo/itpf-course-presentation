@@ -74,7 +74,7 @@
  <div class="metrics"><div class="metric"><strong>20,000</strong><span>Input tokens per proposal</span></div><div class="metric"><strong>5,000</strong><span>Output tokens per proposal</span></div><div class="metric"><strong>$3 / $15</strong><span>Input / output per million</span></div><div class="metric"><strong>$13.50</strong><span>Current monthly cost</span></div></div></div>
  <div class="step"><h3><span class="stepNo">2</span>Select four actions</h3><p>Choose four actions your group would implement. Uncheck an action to change your selection.</p>
  <p class="badge" id="selectedCount" aria-live="polite"></p><div class="options" id="options"></div></div>
- <div class="step"><h3><span class="stepNo">3</span>Select a risk for each action</h3><p>Choose one potential risk for each of your four actions. Selecting a risk also selects its action. The available risks are listed for all ten actions.</p>
+ <div class="step"><h3><span class="stepNo">3</span>Select a risk for each action</h3><p>Choose one potential risk for each action selected in Step 2. Only your selected actions appear here.</p>
  <div id="riskRows" class="riskGrid"></div></div>
  <div class="step"><h3><span class="stepNo">4</span>Review automatic savings</h3><p>The table updates as you select actions.</p>
  <div class="scroll"><table><thead><tr><th>Monthly measure</th><th>Current</th><th>Optimised</th></tr></thead><tbody id="compare"></tbody></table></div>
@@ -152,19 +152,19 @@
  }
  function drawRisks(){
   const area=by("riskRows");area.replaceChildren();
-  actions.forEach((a,id)=>{
-   const row=el("div",undefined,"riskCard"+(selected.has(id)?" riskActive":""));
+  if(!selected.size){area.append(el("p","Select four actions in Step 2 to choose their risks.","muted"));return}
+  ids().forEach(id=>{
+   const a=actions[id];
+   const row=el("div",undefined,"riskCard riskActive");
    const label=el("label",(id+1)+". "+a.name);
    const select=el("select");select.id="risk-"+id;label.htmlFor=select.id;
    const first=el("option","Select a risk");first.value="";select.append(first);
    a.risks.forEach((risk,n)=>{const o=el("option",risk);o.value=String(n);select.append(o)});
    select.value=risks[id]===undefined?"":String(risks[id]);
-   select.disabled=!selected.has(id)&&selected.size===4;
    select.addEventListener("change",()=>{
     if(select.value===""){delete risks[id];}
     else{
-     if(!selected.has(id)&&selected.size>=4)return;
-     selected.add(id);risks[id]=Number(select.value);
+     risks[id]=Number(select.value);
     }
     submitted=false;drawOptions();drawRisks();update();by("risk-"+id).focus();
    });
