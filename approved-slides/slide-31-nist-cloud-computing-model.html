@@ -76,6 +76,11 @@ ul{list-style:none;margin:0;padding:.55rem .7rem;display:flex;flex-direction:col
 li{border-left:5px solid var(--cyan);background:var(--itpf-cyan-soft);padding:.48rem .6rem;font-size:clamp(14px,.95vw,18px);line-height:1.18;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .empty{margin:auto;text-align:center;color:var(--itpf-muted);font-size:clamp(16px,1.05vw,21px);font-weight:750;padding:1rem}
 .footer{position:absolute;left:4.9%;bottom:1.8%;font-size:clamp(14px,1vw,22px);color:var(--itpf-blue)}
+
+#ai-rmf{overflow:hidden;background:#fff}
+#ai-rmf iframe{display:block;width:100%;height:100%;border:0}
+.tabs .tab{font-size:clamp(16px,1.35vw,28px);padding:.48rem .85rem}
+@media(max-width:760px){.tabs{gap:.3rem}.tabs .tab{font-size:12px;padding:.3rem .4rem}}
 </style>
 <link rel="stylesheet" href="../assets/itpf-color-system.css">
 </head>
@@ -91,6 +96,7 @@ li{border-left:5px solid var(--cyan);background:var(--itpf-cyan-soft);padding:.4
 <div class="tabs">
 <button class="tab active" data-panel="cloud" type="button">Cloud computing &amp; NIST model</button>
 <button class="tab" data-panel="elastic" type="button">Rapid elasticity</button>
+<button class="tab" data-panel="ai-rmf" type="button">NIST AI RMF</button>
 </div>
 <div class="panel active" id="cloud">
 <div class="cloudGrid">
@@ -141,6 +147,9 @@ li{border-left:5px solid var(--cyan);background:var(--itpf-cyan-soft);padding:.4
 </section>
 </div>
 </div>
+<div class="panel" id="ai-rmf">
+<iframe title="NIST AI risk management framework interactive strip" src="../assets/nist-ai-rmf-strip.html?v=20261220"></iframe>
+</div>
 <div class="footer">©</div>
 </section>
 </main>
@@ -150,6 +159,11 @@ document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', (
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById(btn.dataset.panel).classList.add('active');
+  const isAI = btn.dataset.panel === 'ai-rmf';
+  document.querySelector('.header h1').textContent = isAI ? 'NIST AI Risk Management Framework' : 'NIST Cloud Computing Model';
+  document.querySelector('.header .session span:last-child').textContent = isAI ? 'Session 3 · AI Risk Management' : 'Session 3 Cloud Computing';
+  document.querySelector('.header .subtitle').textContent = isAI ? 'Purpose, trustworthiness, risk assessment and the four functions.' : 'Cloud basics recap: definition, provider model and rapid elasticity.';
+
 }));
 
 const WORKER_URL = "https://itpf-live-responses.ukrsedo-e2e.workers.dev";
