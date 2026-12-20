@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIST AI Risk Management Framework | ITPF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eaf0f5;color:#18314b;font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d47a11;outline-offset:3px}.slide{max-width:1440px;margin:auto;min-height:100vh;background:#fff;padding:clamp(18px,3vw,44px)}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;border-bottom:1px solid #cfdce6;padding-bottom:18px}.eyebrow,.label{font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#35627d}.top h1{font-size:clamp(30px,3.8vw,54px);letter-spacing:-.045em;line-height:1.08;margin:8px 0;color:#102f4b}.top p{margin:0;color:#486178}.versions{display:flex;gap:5px;background:#eaf1f6;border-radius:10px;padding:5px}.versions button,.nav button,.choice button,.functions button{border:1px solid #c6d6e2;background:#f5f8fa;color:#25465f;border-radius:9px;padding:10px 14px;font-weight:650}.versions button[aria-pressed=true],.nav button[aria-selected=true],.choice button[aria-pressed=true],.functions button[aria-pressed=true]{background:#173e60;color:white;border-color:#173e60}.status{font-size:13px;color:#496177;margin:8px 0 0}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.nav button{text-align:left;padding:12px}.nav small{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;opacity:.8}.panel[hidden]{display:none}.panel h2{font-size:clamp(25px,2.5vw,36px);line-height:1.15;margin:0 0 8px;letter-spacing:-.025em}.lead{color:#486178;margin:0 0 18px;max-width:980px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.box,.card{border:1px solid #d1dfe9;background:#f5f8fa;border-radius:14px;padding:20px}.box h3,.card h3{margin:0 0 6px;line-height:1.25}.box p,.card p{margin:6px 0;color:#39536b}.dark{background:#173e60;color:#fff;border-color:#173e60}.dark p,.dark .label{color:#d7e7f2}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.card h3{font-size:17px}.card p{font-size:15px}.callout{margin:14px 0 0;border-left:4px solid #247e83;border-radius:0 9px 9px 0;background:#eaf5f3;padding:13px 16px;color:#204e52}.case{background:#e9f1f7;border-radius:12px;padding:14px 16px;margin-bottom:14px}.case p{margin:4px 0}.choice,.functions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 16px}.choice button,.functions button{font-size:14px;padding:8px 12px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.steps .card{background:white}.steps h3{color:#174d6b}.functions button{flex:1}.govern{background:#173e60;color:white;padding:12px 16px;border-radius:10px;margin:0 0 12px}.govern p{color:#dceaf4;margin:3px 0}.source{margin-top:22px;border-top:1px solid #d1dfe9;padding-top:12px;font-size:13px;color:#50677b}.source a{color:#175b80}.source p{margin:4px 0}.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.compare .box{padding:16px}.tag{display:inline-block;font-size:12px;font-weight:700;color:#24636a;background:#d9eeeb;padding:4px 9px;border-radius:16px}.flow{display:grid;gap:10px}.flow div{border-left:3px solid #36848b;padding:7px 12px;background:white}.flow b{display:block}.flow p{margin:3px 0}.small{font-size:14px;color:#496177}
+@media(max-width:760px){.grid,.compare,.steps{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}}@media(max-width:450px){.cards{grid-template-columns:1fr}.box{padding:14px}.versions{flex-wrap:wrap}.nav button{font-size:14px}}
+
+.compareChanges{margin:16px 0 0;border:1px solid #b7cddb;border-radius:12px;background:#f2f7fa;padding:12px 16px}
+.compareChanges summary{font-weight:750;color:#173e60;cursor:pointer}
+.compareChanges table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.compareChanges th,.compareChanges td{text-align:left;vertical-align:top;padding:9px;border-bottom:1px solid #d1dfe9}
+.compareChanges th{color:#35556e}.compareChanges td:last-child{background:#e0f0ee;color:#174e50}
+.compareChanges p{margin:9px 0 0;font-size:13px;color:#405c70}
+.changed{display:inline-block;background:#d5eeea;color:#185957;border-radius:12px;padding:2px 7px;font-size:11px;font-weight:750;letter-spacing:.04em;margin-left:5px;vertical-align:middle}
+@media(max-width:520px){.compareChanges{padding:10px}.compareChanges th,.compareChanges td{padding:5px;font-size:12px}}
+
+/* Layout for the third strip of the presentation. */
+html,body{background:#fff;min-height:0}
+body{font-size:15px;line-height:1.35}
+.slide{min-height:0;max-width:none;padding:8px 12px 12px}
+.top{padding:0;border:0;align-items:center;gap:8px}
+.top>div:first-child{display:none}
+.top>div:last-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.versions{padding:3px}.versions button{padding:5px 10px;font-size:13px}
+.status{margin:0;font-size:12px}
+.compareChanges{margin:8px 0 0;padding:7px 10px;font-size:14px}
+.compareChanges table{margin-top:6px}.compareChanges th,.compareChanges td{padding:5px 7px}
+.nav{margin:9px 0;gap:6px}.nav button{padding:7px 10px;font-size:14px}.nav small{font-size:10px}
+.panel h2{font-size:23px;margin:0 0 4px}.lead{margin:0 0 9px;font-size:15px}
+.box,.card{padding:11px 13px;border-radius:9px}.box h3,.card h3{font-size:17px}
+.box p,.card p{font-size:14px;margin:4px 0}
+.grid{gap:10px}.callout{margin:8px 0 0;padding:8px 11px;font-size:14px}
+.choice,.functions{gap:5px;margin:5px 0 8px}.choice button,.functions button{padding:5px 8px;font-size:12px}
+.traitsOverview{display:none}.source{margin-top:10px;padding-top:7px;font-size:11px}
+.govern{padding:8px 10px;margin-bottom:6px}.small{font-size:12px}
+@media(max-width:650px){.slide{padding:5px}.nav button{padding:6px;font-size:12px}.grid,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="slide">
+<header class="top">
+<div><div class="eyebrow">IT Procurement Foundations · AI risk</div><h1 id="title">NIST AI Risk Management Framework</h1><p>Understand the purpose, identify the risks, evaluate the evidence and apply the four functions.</p></div>
+<div><div class="versions" aria-label="Framework version"><button data-version="2" aria-pressed="true">2.0 draft</button><button data-version="1" aria-pressed="false">1.0</button></div><p class="status" id="status" aria-live="polite">SI RMF · Initial Public Draft · 9 Dec 2026</p></div>
+</header>
+<details class="compareChanges">
+<summary>What changed in the 2.0 draft?</summary>
+<table aria-label="Differences between NIST AI RMF 1.0 and SI RMF 2.0 draft">
+<thead><tr><th>Area</th><th>1.0 · 2023</th><th>2.0 · 2026 draft</th></tr></thead>
+<tbody>
+<tr><th>Terminology</th><td>Artificial Intelligence Risk Management Framework</td><td>Super Intelligence Risk Management Framework</td></tr>
+<tr><th>Characteristics</th><td>7 groups. Fairness includes harmful bias management. Accuracy is discussed within validity and reliability.</td><td>8 characteristics. Fair is separate from Accurate with Systematic Error Managed.</td></tr>
+<tr><th>Lifecycle emphasis</th><td>Addresses risk across the AI lifecycle.</td><td>Explicitly links functions to lifecycle stages and emphasises testing, evaluation, verification and validation throughout.</td></tr>
+</tbody></table>
+<p>Unchanged · Govern, Map, Measure and Manage remain the four core functions. The 2.0 draft revises their categories and subcategories.</p>
+</details>
+<nav class="nav" role="tablist" aria-label="Slide storyline">
+<button role="tab" id="t-purpose" aria-controls="purpose" aria-selected="true" data-tab="purpose"><small>01</small>Purpose</button>
+<button role="tab" id="t-risks" aria-controls="risks" aria-selected="false" tabindex="-1" data-tab="risks"><small>02</small>Trustworthiness & risks</button>
+<button role="tab" id="t-assess" aria-controls="assess" aria-selected="false" tabindex="-1" data-tab="assess"><small>03</small>Identify & measure</button>
+<button role="tab" id="t-implement" aria-controls="implement" aria-selected="false" tabindex="-1" data-tab="implement"><small>04</small>Implement</button>
+</nav>
+<section class="panel" id="purpose" role="tabpanel" aria-labelledby="t-purpose">
+<h2>Why does NIST provide a risk framework?</h2>
+<p class="lead">To help organisations use AI responsibly by understanding its benefits, potential harms and trustworthiness in the context where it will operate.</p>
+<div class="grid">
+<div class="box dark"><div class="label">Purpose</div><h3>Make informed decisions about AI</h3><p>The voluntary framework helps teams decide where an AI system is appropriate, what evidence they need and how to oversee it throughout its lifecycle.</p><p id="versionPurpose"></p></div>
+<div class="box"><div class="label">Procurement context</div><h3>Example · AI-assisted bid evaluation</h3><p>A buyer wants to use a supplier’s AI tool to summarise bids and suggest scores. Faster evaluation is a potential benefit. Incorrect or unfair scores could affect the award decision.</p><p class="small">Illustrative case used throughout the slide.</p></div>
+</div>
+<div class="callout"><b>Key distinction</b> Trustworthiness characteristics describe qualities to evaluate. The four functions organise the work of managing risk.</div>
+</section>
+<section class="panel" id="risks" role="tabpanel" aria-labelledby="t-risks" hidden>
+<h2>Which characteristics help identify AI risks?</h2>
+<p class="lead">NIST describes characteristics of trustworthy AI. A risk arises when a system’s behaviour in a particular context could cause harm. Select a characteristic to examine an illustrative procurement risk.</p>
+<div class="label">NIST trustworthiness characteristics</div>
+<div class="choice" id="riskChoices" aria-label="Trustworthiness characteristics"></div>
+<div class="grid"><div class="box"><div class="label">Illustrative risk</div><h3 id="riskTitle"></h3><p id="riskEvent"></p><div class="callout" id="riskImpact"></div></div>
+<div class="box"><div class="label">Assessment focus</div><h3>What should be evaluated?</h3><p id="riskLens"></p><p class="small">Relevant characteristics can overlap. Select those appropriate to the use case.</p></div></div>
+<div class="box traitsOverview" style="margin-top:14px"><div class="label">NIST characteristics at a glance</div><div id="traits" class="cards"></div></div>
+</section>
+<section class="panel" id="assess" role="tabpanel" aria-labelledby="t-assess" hidden>
+<h2>How do we identify and measure risk?</h2>
+<p class="lead">Use the selected characteristic to connect a potential risk in context to evidence and a decision. Measurements should reflect realistic use and be revisited after deployment.</p>
+<div class="choice" id="assessChoices" aria-label="Characteristic to assess"></div>
+<div class="steps">
+<div class="card"><div class="label">Identify</div><h3>Where could harm arise?</h3><p id="identify"></p></div>
+<div class="card"><div class="label">Measure</div><h3>What evidence would help?</h3><p id="measure"></p></div>
+<div class="card"><div class="label">Decide</div><h3>What is acceptable?</h3><p id="decide"></p></div>
+</div>
+<div class="callout"><b>Assessment logic</b> Record the affected parties, likelihood and severity of impact, evidence and uncertainty. Compare residual risk with the organisation’s tolerance. Metrics and thresholds are use-case decisions.</div>
+<p class="small">The checks shown are illustrative procurement applications. Combine quantitative tests with expert review where needed.</p>
+</section>
+<section class="panel" id="implement" role="tabpanel" aria-labelledby="t-implement" hidden>
+<h2>How do the four functions implement the framework?</h2>
+<p class="lead">Apply the functions iteratively across the lifecycle. Govern provides oversight for Map, Measure and Manage.</p>
+<div class="grid"><div class="box"><div class="govern"><b>GOVERN · Cross-cutting oversight</b><p>Set accountability, policy and risk tolerance throughout.</p></div>
+<div class="functions" id="functionChoices" aria-label="Core functions"></div>
+<div class="flow"><div><b id="fnQuestion"></b><p id="fnText"></p></div></div>
+</div><div class="box"><div class="label">Bid evaluation example</div><h3 id="fnTitle"></h3><p id="fnExample"></p><div class="callout"><b>Output</b> <span id="fnOutput"></span></div></div></div>
+<div class="callout"><b>Procurement decision</b> Use the evidence to agree acceptance criteria, human oversight, incident reporting and review rights with the supplier. Reassess when the model or use changes.</div>
+</section>
+<footer class="source">
+<p id="sourceVersion"></p>
+<p><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" target="_blank" rel="noopener">AI RMF 1.0 · NIST AI 100-1</a> · <a href="https://doi.org/10.6028/NIST.SP.2400-101.ipd" target="_blank" rel="noopener">SI RMF 2.0 · NIST SP 2400-101.IPD</a> · <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST framework page</a></p>
+</footer>
+</main>
+<script>
+// NIST characteristics are the selectors. The events below are illustrative procurement risks.
+const traits2=[
+ {name:'Valid & reliable',desc:'Meet requirements for the intended use and perform consistently under expected conditions.',event:'A bid summary omits a material exception, causing an evaluator to misjudge compliance.',impact:'Potential harm · An ineligible bid could be accepted.',lens:'Check whether the tool performs its intended extraction task reliably on representative bids.',identify:'Identify which bid requirements depend on extracted claims and where omissions could affect compliance.',measure:'Compare summaries with source bids. Record material omissions and errors across representative documents.',decide:'Set acceptance criteria for material errors. Require source verification or restrict use if results fall short.'},
+ {name:'Safe',desc:'Avoid undue risk of harm to people, property or the environment.',event:'An AI summary overlooks a safety exception in a bid for industrial equipment.',impact:'Potential harm · Unsafe equipment could be selected.',lens:'Consider safety consequences and the effectiveness of human checks for safety-critical requirements.',identify:'Identify safety-critical requirements and the consequences of missing evidence.',measure:'Test representative bids containing known safety exceptions. Record missed exceptions and reviewer detection.',decide:'Require qualified safety review and prevent automated acceptance of safety-critical claims.'},
+ {name:'Secure & resilient',desc:'Protect system information and withstand or recover from disruption and misuse.',event:'An unauthorised user accesses confidential bid documents through the tool.',impact:'Potential harm · Disclosure could compromise the tender.',lens:'Evaluate access controls, information protection and recovery from incidents.',identify:'Map access paths, integrations and confidential data flows.',measure:'Review security evidence and test role-based access and recovery in a controlled environment.',decide:'Resolve material weaknesses before launch and agree incident response responsibilities.'},
+ {name:'Accountable & transparent',desc:'Make responsibilities and relevant information about the system clear.',event:'No one can establish who approved an AI-generated score or which model version was used.',impact:'Potential harm · A disputed award may be difficult to investigate.',lens:'Check decision ownership, records and access to relevant system information.',identify:'Map approval responsibilities and the records needed to reconstruct a scoring decision.',measure:'Sample decisions and check whether owners, model versions and approvals can be traced.',decide:'Assign an accountable owner and require auditable decision records.'},
+ {name:'Explainable & interpretable',desc:'Provide information about system operation and help users understand outputs in context.',event:'Evaluators cannot understand why the tool gave a bid a low score.',impact:'Potential harm · An unsupported score may influence the award.',lens:'Assess whether reviewers can understand the basis and meaning of scores.',identify:'Identify scoring outputs that evaluators need to challenge and the evidence available to them.',measure:'Ask evaluators to trace sample scores to bid evidence and scoring criteria. Record unexplained results.',decide:'Require evidence-linked explanations and route unexplained scores to human review.'},
+ {name:'Privacy-enhanced',desc:'Address privacy risks and protect personal information.',event:'Personal information in bids is retained beyond the agreed purpose.',impact:'Potential harm · Individuals’ information could be misused or exposed.',lens:'Evaluate data collection, use, retention and access to personal information.',identify:'Map personal data in bids, where it goes and who can access it.',measure:'Review data flows, retention settings and access logs. Test deletion and access controls with synthetic data.',decide:'Agree permitted uses and retention periods. Require evidence of controls before uploading real bids.'},
+ {name:'Fair',desc:'Assess and address unfair or harmful differences in outcomes.',event:'Comparable bids receive different scores because of writing style or supplier characteristics.',impact:'Potential harm · Some suppliers could be unfairly disadvantaged.',lens:'Examine outcome differences and their causes in the relevant context.',identify:'Identify supplier groups or bid formats that may be disadvantaged.',measure:'Compare equivalent bids with varied formats and review score differences with evaluators.',decide:'Investigate unexplained differences, correct the process and retest before relying on scores.'},
+ {name:'Accurate with Systematic Error Managed',desc:'Evaluate accuracy and identify and address systematic errors.',event:'The tool consistently overestimates compliance when a required document is missing.',impact:'Potential harm · Repeated scoring errors could distort award decisions.',lens:'Check accuracy against verified evidence and look for recurring directional errors.',identify:'Identify scoring conditions in which errors could consistently favour or penalise bids.',measure:'Compare scores with expert-verified results. Examine error direction and patterns by document type.',decide:'Investigate systematic errors, correct the scoring process and validate the correction.'}
+];
+const traits1=[...traits2.slice(0,6),{...traits2[6],name:'Fair with harmful bias managed',desc:'Identify and address harmful bias in context.'}];
+let activeTraits=traits2;
+const fnData={
+ govern:['Who owns the risk?','Define policies, responsibilities, oversight and risk tolerance.','Assign an accountable procurement owner and set rules for human review.','Named owner and oversight policy.'],
+ map:['What is the context?','Identify intended use, affected parties, dependencies and potential impacts.','Document how bid scores will be used, which data enters the system and who could be affected by errors.','A contextual risk assessment.'],
+ measure:['What does the evidence show?','Select methods, test relevant characteristics and document limitations.','Compare the tool’s scoring with expert assessment on representative bids and investigate discrepancies.','Test results and documented uncertainty.'],
+ manage:['What action follows?','Prioritise responses, allocate resources and monitor residual risk.','Require corrections or restrict use where evidence falls short. Monitor errors and review changes with the supplier.','A risk response and monitoring plan.']
+};
+let version=2,risk=0,fn='govern';
+const $=id=>document.getElementById(id);
+function setVersion(v){
+ version=v;
+ document.querySelectorAll('[data-version]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.version===v)));
+ $('title').textContent=v===2?'NIST AI / SI Risk Management Framework':'NIST AI Risk Management Framework';
+ $('status').textContent=v===2?'SI RMF · Initial Public Draft · 9 Dec 2026':'AI RMF 1.0 · Published Jan 2023';
+ $('versionPurpose').textContent=v===2?'The 2.0 draft retains the four functions and strengthens lifecycle alignment, including attention to generative and agentic systems. Comments close 8 Feb 2027.':'Version 1.0 establishes the voluntary, context-sensitive approach and four core functions.';
+ $('sourceVersion').textContent=v===2?'Current view · SI RMF 2.0 is an initial public draft. The 2023 AI RMF 1.0 remains the published framework.':'Current view · AI RMF 1.0 (2023). The 2026 SI RMF 2.0 update is an initial public draft.';
+ activeTraits=v===2?traits2:traits1;
+ const traits=activeTraits;
+ $('traits').replaceChildren(...traits.map(({name,desc})=>{const el=document.createElement('article');el.className='card';const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=desc;el.append(h,p);return el}));
+ $('riskChoices').replaceChildren();$('assessChoices').replaceChildren();
+ makeRiskChoices('riskChoices');makeRiskChoices('assessChoices');setRisk(0);
+}
+function setRisk(i){
+ risk=i;const r=activeTraits[i];
+ document.querySelectorAll('[data-risk]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.risk===i)));
+ for(const [id,key] of Object.entries({riskTitle:'name',riskEvent:'event',riskImpact:'impact',riskLens:'lens',identify:'identify',measure:'measure',decide:'decide'}))$(id).textContent=r[key];
+}
+function makeRiskChoices(id){activeTraits.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r.name;b.dataset.risk=i;b.addEventListener('click',()=>setRisk(i));$(id).append(b)})}
+function setFunction(k){
+ fn=k;const d=fnData[k];document.querySelectorAll('[data-fn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fn===k)));
+ ['fnQuestion','fnText','fnTitle','fnExample','fnOutput'].forEach((id,i)=>$(id).textContent=[d[0],d[1],k.toUpperCase(),d[2],d[3]][i]);
+}
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function tabSelect(t,focus=false){tabs.forEach(b=>{let active=b===t;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;$(b.dataset.tab).hidden=!active});if(focus)t.focus()}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>tabSelect(t));t.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;else return;e.preventDefault();tabSelect(tabs[j],true)})});
+document.querySelectorAll('[data-version]').forEach(b=>b.addEventListener('click',()=>setVersion(+b.dataset.version)));
+Object.keys(fnData).forEach(k=>{const b=document.createElement('button');b.dataset.fn=k;b.textContent=k.toUpperCase();b.addEventListener('click',()=>setFunction(k));$('functionChoices').append(b)});
+setVersion(2);setRisk(0);setFunction('govern');
+</script>
+</body>
+</html>
