@@ -57,6 +57,8 @@
  .defaultAction{border:2px solid var(--blue);border-left:6px solid var(--blue);border-radius:12px;background:var(--soft);padding:clamp(14px,2vw,24px);margin:14px 0 20px}
 .defaultAction h3{font-size:clamp(20px,1.7vw,28px);margin:5px 0 8px}
 .defaultAction p{margin:6px 0 10px}.defaultBadge{font-weight:800;color:#006784;font-size:13px;letter-spacing:.04em}.defaultAction a{font-size:14px}
+ .calculationAssumptions > summary{display:flex;justify-content:space-between;gap:12px;align-items:center}
+ .calculationAssumptions .plus{flex:0 0 27px}
 </style></head><body><main><div class="shell">
  <header><img data-itpf-cips-logo class="deckLogo" src="../assets/cips-logo.png" alt="CIPS"><div class="eyebrow">Session 3 · Cloud Computing · Slide 48</div>
  <h1>Technology Procurement Framework — AI</h1>
@@ -90,7 +92,7 @@
  <div class="step"><h3><span class="stepNo">4</span>Review automatic savings</h3><p>The table updates as you select actions.</p>
  <div class="scroll"><table><thead><tr><th>Monthly measure</th><th>Current</th><th>Optimised</th></tr></thead><tbody id="compare"></tbody></table></div>
  <div class="results" aria-live="polite"><div class="metric"><strong id="savingPct"></strong><span>Cost reduction</span></div><div class="metric"><strong id="savingMonth"></strong><span>Monthly saving</span></div><div class="metric"><strong id="savingYear"></strong><span>Annual saving</span></div></div>
- <p id="target" class="takeaway"></p><details><summary>Calculation assumptions <span class="plus"></span></summary>
+ <p id="target" class="takeaway"></p><details class="calculationAssumptions"><summary><span>Calculation assumptions</span><span class="plus" aria-hidden="true"></span></summary>
  <p class="muted">The exercise applies each action's assumed reduction to the remaining input and output tokens. Cost uses the illustrative rates above. Annual saving assumes 12 identical months. These rates and action effects are teaching assumptions. Implementation and review costs are excluded.</p></details></div>
  <div class="step"><h3><span class="stepNo">5</span>Submit to the joint board</h3>
  <p>Enter your group name and one quality safeguard. Submit your decision for the class to compare.</p>
