@@ -64,6 +64,21 @@ h1{margin:0;color:var(--navy);font-size:clamp(31px,2.7vw,52px);line-height:1.03;
 .footer{position:absolute;left:4.9%;bottom:2.4%;font-size:clamp(14px,1vw,22px);color:var(--itpf-blue)}
 </style>
 <link rel="stylesheet" href="../assets/itpf-color-system.css">
+<style id="lifecycle-mapping-styles">
+.slide{container-type:inline-size}
+.canvas[hidden],.mapping-panel[hidden]{display:none!important}
+.mapping-panel{position:absolute;left:4.8%;right:4.8%;top:22.7%;bottom:15%;display:flex;flex-direction:column;justify-content:center}
+.mapping-panel table{width:100%;border-collapse:collapse;table-layout:fixed;color:var(--itpf-navy);font-size:1.12cqw;line-height:1.22;background:var(--itpf-white)}
+.mapping-panel caption{text-align:left;font-weight:800;font-size:1.55cqw;padding:0 0 .55cqw;color:var(--itpf-navy)}
+.mapping-panel th,.mapping-panel td{border:1px solid var(--itpf-line);padding:.65cqw .7cqw;vertical-align:top;overflow-wrap:break-word}
+.mapping-panel thead th{background:var(--itpf-navy);color:var(--itpf-white);text-align:left;font-size:1.06cqw}
+.mapping-panel tbody th{text-align:left;background:var(--itpf-blue-soft);font-weight:800}
+.mapping-panel tbody tr:nth-child(even) td{background:var(--itpf-blue-soft)}
+.lifecycle-tabs{position:absolute;left:4.8%;right:4.8%;bottom:5.4%;height:7.2%;display:flex;gap:.5%;border-bottom:2px solid var(--itpf-blue)}
+.lifecycle-tabs button{font:inherit;font-size:1.3cqw;font-weight:800;color:var(--itpf-navy);background:var(--itpf-blue-soft);border:1px solid var(--itpf-line);border-bottom:0;border-radius:6px 6px 0 0;padding:0 1.2cqw;cursor:pointer}
+.lifecycle-tabs button[aria-selected="true"]{background:var(--itpf-navy);color:var(--itpf-white);border-color:var(--itpf-navy)}
+.lifecycle-tabs button:focus-visible{outline:3px solid var(--itpf-cyan);outline-offset:2px}
+</style>
 </head>
 <body>
 <main class="stage">
@@ -74,7 +89,7 @@ h1{margin:0;color:var(--navy);font-size:clamp(31px,2.7vw,52px);line-height:1.03;
 <h1>Business-driven ITIL® Service Lifecycle</h1>
 <div class="subtitle">Procurement supports a service lifecycle, not a one-off technical purchase.</div>
 </div>
-<div class="canvas">
+<div class="canvas" id="overview-panel" role="tabpanel" aria-labelledby="overview-tab">
 <div class="sideStack leftStack">
 <div class="box">
 <h2>Business input</h2>
@@ -168,15 +183,36 @@ h1{margin:0;color:var(--navy);font-size:clamp(31px,2.7vw,52px);line-height:1.03;
 </div>
 </div>
 </div>
+<div class="mapping-panel" id="mapping-panel" role="tabpanel" aria-labelledby="mapping-tab" hidden>
+<table><caption>Stage-by-stage mapping</caption><colgroup><col style="width:17%"><col style="width:22%"><col style="width:34%"><col style="width:27%"></colgroup>
+<thead><tr><th scope="col">ITIL Lifecycle Stage</th><th scope="col">Strategic Sourcing Phase</th><th scope="col">Core Alignment &amp; Shared Artifacts</th><th scope="col">Commercial Failure Mode if Misaligned</th></tr></thead>
+<tbody><tr><th scope="row">Service Strategy</th><td>Demand management, category strategy &amp; make-vs-buy</td><td>Portfolio priorities, funding envelopes, demand forecasts, and risk appetite feed category plans and make/buy/partner decisions.</td><td>Buying external capacity before validating internal reuse or total funding.</td></tr>
+<tr><th scope="row">Service Design</th><td>Market engagement, RFP/RFQ &amp; negotiation</td><td>Service blueprints, SLAs/XLAs, security/continuity controls, and support models become RFP requirements, pricing schedules, and contract remedies.</td><td>Signing a low-unit-price contract with vague exit, support, or change-pricing terms.</td></tr>
+<tr><th scope="row">Service Transition</th><td>Contracting, onboarding &amp; readiness</td><td>Change enablement, UAT, knowledge transfer, CMDB/asset handover, and cutover plans govern vendor mobilization and acceptance gates.</td><td>Day-one SLA failures because runbooks, access, or billing triggers weren't tested.</td></tr>
+<tr><th scope="row">Service Operation</th><td>Contract administration &amp; SRM</td><td>Incident/problem trends, request fulfillment, and capacity metrics drive operational governance, credits/penalties, and invoice verification.</td><td>Treating supplier reviews as social check-ins instead of tying them to leakage and root causes.</td></tr>
+<tr><th scope="row">Continual Service Improvement (CSI)</th><td>Value optimization, renegotiation &amp; re-sourcing</td><td>CSI backlogs, demand shifts, and benchmark gaps inform contract amendments, consolidation, automation, or next-gen tenders.</td><td>Renewing legacy scope by inertia instead of re-baselining requirements.</td></tr></tbody></table></div>
+<div class="lifecycle-tabs" role="tablist" aria-label="ITIL lifecycle views">
+<button type="button" role="tab" id="overview-tab" aria-controls="overview-panel" aria-selected="true">Lifecycle overview</button>
+<button type="button" role="tab" id="mapping-tab" aria-controls="mapping-panel" aria-selected="false" tabindex="-1">Stage-by-stage mapping</button>
+</div>
 <div class="footer">©</div>
 </section>
 </main>
+<script id="lifecycle-mapping-controls">
+(function(){
+ const tabs=[document.getElementById('overview-tab'),document.getElementById('mapping-tab')];
+ const panels=[document.getElementById('overview-panel'),document.getElementById('mapping-panel')];
+ function select(i,focus){tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(i===j));t.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});if(focus)tabs[i].focus()}
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i,false));t.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End',' '].includes(e.key)){e.stopPropagation();e.preventDefault();select(e.key==='Home'?0:e.key==='End'?1:e.key===' '?i:1-i,true)}})});
+})();
+</script>
 <script id="itpf-deck-bridge">
 (function(){
   function send(action){ if(window.parent!==window) window.parent.postMessage({type:'ITPF_DECK_NAV',action:action},'*'); }
   window.addEventListener('keydown',function(e){
     var t=e.target, tag=(t&&t.tagName||'').toLowerCase();
     if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable)) return;
+    if(t&&t.closest&&t.closest('.lifecycle-tabs')) return;
     var action=null;
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ') action='next';
     else if(e.key==='ArrowLeft'||e.key==='PageUp') action='prev';
